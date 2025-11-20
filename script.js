@@ -1,22 +1,22 @@
-let contador = 0;
+const input7 = document.getElementById("input7");
+const agregar = document.getElementById("agregar");
+const borrar = document.getElementById("borrar");
+const lista7 = document.getElementById("lista7");
 
-const btnMas = document.getElementById("mas");
-const btnMenos = document.getElementById("menos");
-const valor = document.getElementById("valor");
-const mensaje = document.getElementById("mensaje");
+agregar.addEventListener("click", () => {
+  const texto = input7.value.trim();
 
-btnMas.addEventListener("click", () => {
-  contador++;
-  valor.textContent = contador;
-  mensaje.textContent = "";
+  if (texto !== "") {
+    const li = document.createElement("li");
+    li.textContent = texto;
+    lista7.appendChild(li);
+    input7.value = "";
+  }
 });
 
-btnMenos.addEventListener("click", () => {
-  if (contador > 0) {
-    contador--;
-    valor.textContent = contador;
-    mensaje.textContent = "";
-  } else {
-    mensaje.textContent = "No puede bajar de 0";
+borrar.addEventListener("click", () => {
+  const ultimo = lista7.lastElementChild;
+  if (ultimo) {
+    lista7.removeChild(ultimo);
   }
 });
