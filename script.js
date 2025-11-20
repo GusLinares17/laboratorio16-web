@@ -1,22 +1,24 @@
-const input7 = document.getElementById("input7");
-const agregar = document.getElementById("agregar");
-const borrar = document.getElementById("borrar");
-const lista7 = document.getElementById("lista7");
+const nombre = document.getElementById("nombre");
+const correo = document.getElementById("correo");
+const validar = document.getElementById("validar");
 
-agregar.addEventListener("click", () => {
-  const texto = input7.value.trim();
+validar.addEventListener("click", () => {
 
-  if (texto !== "") {
-    const li = document.createElement("li");
-    li.textContent = texto;
-    lista7.appendChild(li);
-    input7.value = "";
+  document.querySelectorAll(".error").forEach(e => e.remove());
+
+  if (nombre.value.trim() === "") {
+    const span = document.createElement("span");
+    span.textContent = "El nombre no puede estar vacío";
+    span.classList.add("error");
+    nombre.insertAdjacentElement("afterend", span);
   }
+
+  if (correo.value.trim() === "") {
+    const span = document.createElement("span");
+    span.textContent = "El correo no puede estar vacío";
+    span.classList.add("error");
+    correo.insertAdjacentElement("afterend", span);
+  }
+
 });
 
-borrar.addEventListener("click", () => {
-  const ultimo = lista7.lastElementChild;
-  if (ultimo) {
-    lista7.removeChild(ultimo);
-  }
-});
