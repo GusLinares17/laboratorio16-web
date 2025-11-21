@@ -1,20 +1,22 @@
-const jsonTareas = `
-[
-  { "titulo": "Hacer la cama", "completada": true },
-  { "titulo": "Estudiar JavaScript", "completada": false },
-  { "titulo": "Lavar platos", "completada": true }
-]
-`;
-const tareas = JSON.parse(jsonTareas);
-const lista = document.getElementById("lista21");
-tareas.forEach(tarea => {
-  const li = document.createElement("li");
-  li.textContent = tarea.titulo;
+const nombre = document.getElementById("nombre");
+const edad = document.getElementById("edad");
+const pais = document.getElementById("pais");
+const guardar = document.getElementById("guardar");
+const perfil = document.getElementById("perfil");
+const perfilGuardado = localStorage.getItem("perfil");
+if (perfilGuardado) {
+  const obj = JSON.parse(perfilGuardado);
+  perfil.textContent = obj.nombre + " - " + obj.edad + " - " + obj.pais;
+}
+guardar.addEventListener("click", () => {
+  const usuario = {
+    nombre: nombre.value,
+    edad: edad.value,
+    pais: pais.value
+  };
+  const json = JSON.stringify(usuario);
+  localStorage.setItem("perfil", json);
 
-  if (tarea.completada) {
-    li.classList.add("completada");
-  } else {
-    li.classList.add("no-completada");
-  }
-  lista.appendChild(li);
+  perfil.textContent = usuario.nombre + " - " + usuario.edad + " - " + 
+  usuario.pais;
 });
