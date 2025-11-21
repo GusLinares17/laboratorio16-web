@@ -1,13 +1,11 @@
-const productos = [
-  { nombre: "Laptop", precio: 3500 },
-  { nombre: "Mouse", precio: 80 },
-  { nombre: "Teclado", precio: 120 }
-];
-const jsonProductos = JSON.stringify(productos);
-const productosObjeto = JSON.parse(jsonProductos);
-const lista = document.getElementById("lista16");
-productosObjeto.forEach(prod => {
-  const li = document.createElement("li");
-  li.textContent = prod.nombre;
-  lista.appendChild(li);
-});
+const usuario = {
+  nombre: "Gustavo",
+  correo: "gustavo@example.com",
+  rol: "Alumno"
+};
+const jsonUsuario = JSON.stringify(usuario);
+localStorage.setItem("usuario", jsonUsuario);
+const datosRecuperados = localStorage.getItem("usuario");
+const usuarioObjeto = JSON.parse(datosRecuperados);
+document.getElementById("mostrar").textContent =
+  usuarioObjeto.nombre + " - " + usuarioObjeto.correo + " - " + usuarioObjeto.rol;
