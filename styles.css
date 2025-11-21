@@ -1,19 +1,7 @@
-#cuadro {
-  width: 50px;
-  height: 50px;
-  background-color: red;
-  position: relative;
+.completada {
+  color: green;
 }
 
-.mover {
-  animation: movimiento 2s forwards;
-}
-
-@keyframes movimiento {
-  from {
-    left: 0;
-  }
-  to {
-    left: 200px;
-  }
+.no-completada {
+  color: red;
 }
