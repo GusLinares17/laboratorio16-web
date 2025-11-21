@@ -1,8 +1,11 @@
-const lista11 = document.getElementById("lista11");
+const cuadro = document.getElementById("cuadro");
+const moverBtn = document.getElementById("moverBtn");
+const reiniciarBtn = document.getElementById("reiniciarBtn");
 
-lista11.addEventListener("click", (event) => {
-  if (event.target.tagName === "LI") {
-    event.target.remove();
-  }
+moverBtn.addEventListener("click", () => {
+  cuadro.classList.add("mover");
 });
 
+reiniciarBtn.addEventListener("click", () => {
+  cuadro.classList.remove("mover");
+});
