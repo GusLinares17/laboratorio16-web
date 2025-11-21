@@ -1,5 +1,9 @@
-const jsonPersona = '{"nombre":"Luis","edad":30}';
-const persona = JSON.parse(jsonPersona);
-persona.edad = 31;
-const jsonActualizado = JSON.stringify(persona);
-document.getElementById("resultado").textContent = jsonActualizado;
+const nombre20 = document.getElementById("nombre20");
+const guardar20 = document.getElementById("guardar20");
+guardar20.addEventListener("click", () => {
+  const usuario = {
+    nombre: nombre20.value
+  };
+  const jsonUsuario = JSON.stringify(usuario);
+  console.log(jsonUsuario);
+});
