@@ -1,9 +1,5 @@
-const persona = {
-  nombre: "Gustavo",
-  edad: 20,
-  ciudad: "Arequipa"
-};
+const cadenaJSON = '{"nombre":"Ana","edad":25,"ciudad":"Arequipa"}';
 
-const jsonPersona = JSON.stringify(persona);
+const objeto = JSON.parse(cadenaJSON);
 
-console.log(jsonPersona);
+document.getElementById("resultado").textContent = objeto.nombre;
